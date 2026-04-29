@@ -1,0 +1,36 @@
+[project]
+name = "ynab-agent"
+version = "0.1.0"
+description = "CLI for categorizing purchases in a YNAB account."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.0.1",
+    "rich>=13.9.4",
+    "typer>=0.15.1",
+    "ynab>=4.1.0",
+]
+
+[project.scripts]
+ynab-categorizer = "ynab_agent.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "ruff>=0.11.0",
+    "ty>=0.0.1a1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ty.environment]
+python-version = "3.12"
